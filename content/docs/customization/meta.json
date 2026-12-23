@@ -1,4 +1,0 @@
-{
-  "title": "Customization (moved)",
-  "pages": ["overview", "llm-config", "environment", "task-modes", "tools", "cli-sdk", "manage-publish", "knowledge", "e2b-sandbox", "context-summarization", "evolve", "storage", "secrets-vault", "authentication", "observability", "ui-branding", "settings-reference", "memory"]
-}
