@@ -50,3 +50,6 @@ next-env.d.ts
 
 # symlink for dev
 .preview/research-rpa/cuga-docs
+
+# Static export output (next build)
+/docs/

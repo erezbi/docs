@@ -11,6 +11,11 @@ import { remarkMdxMermaid } from 'fumadocs-core/mdx-plugins';
 export const docs = defineDocs({
   docs: {
     schema: frontmatterSchema,
+    postprocess: {
+      // Keep the processed Markdown of each page for llms.txt, llms-full.txt
+      // and the per-page .md files that AI agents read.
+      includeProcessedMarkdown: true,
+    },
   },
   meta: {
     schema: metaSchema,

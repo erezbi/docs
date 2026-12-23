@@ -10,6 +10,8 @@ import { notFound, redirect } from 'next/navigation';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/mdx-components';
 import { createMetadata } from '@/lib/metadata';
+import { PageActions } from '@/components/page-actions';
+import { githubSourceUrl, llmsTxtUrl, markdownUrl } from '@/lib/llms';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -25,6 +27,11 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
     <DocsPage toc={page.data.toc} full={page.data.full}  tableOfContent={{style: 'clerk'}}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
+      <PageActions
+        markdownUrl={markdownUrl(page)}
+        llmsTxtUrl={llmsTxtUrl}
+        githubUrl={githubSourceUrl(page)}
+      />
       <DocsBody>
         <MDXContent
           components={getMDXComponents({
@@ -61,5 +68,7 @@ export async function generateMetadata(
   return createMetadata({
     title: page.data.title,
     description: page.data.description,
+    // Lets agents find the Markdown copy from the HTML page.
+    alternates: { types: { 'text/markdown': markdownUrl(page) } },
   });
 }

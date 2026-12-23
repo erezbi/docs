@@ -3,8 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "next build && touch docs/.nojekyll",
-    "build:static": "next build && touch docs/.nojekyll",
+    "build": "next build && node scripts/postbuild.mjs && touch docs/.nojekyll",
+    "build:static": "next build && node scripts/postbuild.mjs && touch docs/.nojekyll",
     "dev": "next dev --turbo",
     "start": "next start",
     "postinstall": "fumadocs-mdx"
