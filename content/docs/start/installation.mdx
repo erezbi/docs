@@ -57,7 +57,7 @@ To add CUGA to a project that already has a `pyproject.toml`, run only `uv add c
 <Step>
 ### Configure your LLM provider
 
-Create a file named `.env` in the project folder. CUGA reads `.env` from the folder where you run it. Set `AGENT_SETTING_CONFIG` to the settings file of your provider, then set the credentials and the model name.
+Create a file named `.env` in the project folder. If the project uses git, first add `.env` to `.gitignore` so that you do not commit your API key: `uv init` does not add it. CUGA reads `.env` from the folder where you run it. Set `AGENT_SETTING_CONFIG` to the settings file of your provider, then set the credentials and the model name.
 
 <Tabs defaultValue="openai">
   <TabsList>
