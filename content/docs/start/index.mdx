@@ -4,7 +4,7 @@ description: "CUGA — configurable generalist agent for enterprise automation. 
 ---
 
 import { Cards, Card } from 'fumadocs-ui/components/card';
-import { Rocket, Code, Server } from 'lucide-react';
+import { Bot, Rocket, Code, Server } from 'lucide-react';
 
 <img
   src="/images/banner.png"
@@ -19,32 +19,43 @@ import { Rocket, Code, Server } from 'lucide-react';
 
 # Quick Start
 
-**CUGA** (ConfigUrable Generalist Agent) is an open-source agent harness from IBM Research. You attach tools (APIs, MCP, Python functions), optional policies and documents, and CUGA runs the task — in your app via the SDK, or as a server with `cuga start`.
+**CUGA** (Configurable Generalist Agent) is an open-source agent harness from IBM Research. You attach tools (APIs, MCP, Python functions), optional policies and documents, and CUGA runs the task: in your app through the Python SDK, or as a server with `cuga start`.
 
-Not sure where to begin? Pick one path:
+Install CUGA from PyPI. You do not need to clone the repository:
+
+```bash
+uv init my-cuga-app --python 3.12 && cd my-cuga-app
+uv add cuga
+```
+
+Then set your LLM provider in `.env` and pick a path. The [Installation](/docs/start/installation) page has all the steps.
 
 <Cards>
   <Card
-    href="/docs/run/demos"
-    title="Try the demo"
-    description="cuga start demo — chat UI with sample tools in under 5 minutes"
-    icon={<Rocket />}
+    href="/docs/start/installation#build-with-an-ai-coding-assistant"
+    title="Build with an AI coding assistant"
+    description="Claude Code, Cursor, Codex, or Bob sets up CUGA for you with cuga-harness-kit"
+    icon={<Bot />}
   />
   <Card
-    href="/docs/build/cuga-agent"
+    href="/docs/start/installation#start-the-server"
+    title="Run the server"
+    description="uv run cuga start manager --crm: configure tools and policies in the UI, then publish"
+    icon={<Server />}
+  />
+  <Card
+    href="/docs/start/installation#use-the-python-sdk"
     title="Use the SDK"
-    description="CugaAgent(tools=[...]) → await agent.invoke(...) in Python"
+    description="CugaAgent(tools=[...]), then await agent.invoke(...) in your Python app"
     icon={<Code />}
   />
   <Card
-    href="/docs/run/manage-publish"
-    title="Manage an agent"
-    description="cuga start manager — draft tools & policies in the UI, then publish"
-    icon={<Server />}
+    href="/docs/run/demos"
+    title="Try the demos"
+    description="CRM, knowledge, and multi-agent demos with sample tools"
+    icon={<Rocket />}
   />
 </Cards>
-
-Install first if you have not already: [Installation](/docs/start/installation).
 
 Want the mental model before diving in? Read [How CUGA works](/docs/start/how-it-works).
 

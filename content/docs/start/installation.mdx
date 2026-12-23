@@ -1,357 +1,209 @@
 ---
-title: Installation Guide
-description: Complete installation instructions for CUGA
+title: Installation
+description: Install CUGA from PyPI with uv, then run the server or use the Python SDK. Clone the repository only to change CUGA itself.
 ---
 
 import { Steps, Step } from 'fumadocs-ui/components/steps';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from 'fumadocs-ui/components/tabs';
 import { Callout } from 'fumadocs-ui/components/callout';
-import { CodeBlock } from 'fumadocs-ui/components/codeblock';
-import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 
-# Installation Guide
+CUGA is a Python package on [PyPI](https://pypi.org/project/cuga/). The package contains the SDK, the server, the web UI, the model settings files, and the demo tools. You do not need to clone the repository to use CUGA.
 
-Get CUGA up and running on your system in just a few minutes. This comprehensive guide will walk you through installing CUGA, from quick setup to detailed configuration options. CUGA is an enterprise agent you can trust for building reliable agents for real-world use.
+## Requirements
 
-## Prerequisites
+- **Python** 3.11.5 to 3.14. We recommend Python 3.12.
+- **[uv](https://docs.astral.sh/uv/getting-started/installation/)** to manage the Python environment.
+- **An LLM provider**: an API key for a hosted provider, or the URL of an OpenAI-compatible endpoint that you host.
+- **Memory**: 8 GB RAM minimum, 16 GB recommended.
 
-### System Requirements
+## Choose a path
 
-<Callout type="info">
-CUGA requires Python 3.12 or higher and works on Windows, macOS, and Linux systems.
-</Callout>
+| You want to | Go to |
+| --- | --- |
+| Let a coding assistant (Claude Code, Cursor, Codex, Bob) set up CUGA for you | [Build with an AI coding assistant](#build-with-an-ai-coding-assistant) |
+| Run the CUGA server and the management UI | [Install from PyPI](#install-from-pypi), then [Start the server](#start-the-server) |
+| Add CUGA to your own Python application | [Install from PyPI](#install-from-pypi), then [Use the Python SDK](#use-the-python-sdk) |
+| Run CUGA in a container or on Kubernetes | [Self-host on Kubernetes](/docs/run/self-host) |
+| Change the CUGA code | [Develop CUGA itself](#develop-cuga-itself) |
 
-- **Python**: 3.12 or higher
-- **RAM**: 8GB minimum, 16GB recommended
-- **Storage**: 2GB free space (5GB for development)
-- **Network**: Internet connection for API access
-- **OS**: Ubuntu 20.04+, macOS 12+, or Windows 10+
+## Build with an AI coding assistant
 
-### Required Tools
-
-Before you begin, ensure you have the following:
-
-- **UV Package Manager** - Modern Python dependency management (see [installation guide](#installing-uv) below)
-- **Git** - For cloning the repository
-- **API Keys** - OpenAI API key or compatible LLM provider
-
-<Callout type="warning">
-Additional requirements vary by installation method. See the specific installation section below for details.
-</Callout>
-
-<Accordions type="single">
-  <Accordion id="installing-uv" title="📦 Installing UV">
-    UV is the recommended package manager for CUGA, providing faster dependency resolution and better virtual environment management than pip.
-
-    <Tabs defaultValue="macos">
-      <TabsList>
-        <TabsTrigger value="macos">macOS</TabsTrigger>
-        <TabsTrigger value="linux">Linux</TabsTrigger>
-        <TabsTrigger value="windows">Windows</TabsTrigger>
-      </TabsList>
-
-      <TabsContent value="macos">
-        <h4>macOS Installation</h4>
-
-        **Using Homebrew (Recommended):**
-        ```bash
-        brew install uv
-        ```
-
-        **Using curl:**
-        ```bash
-        curl -LsSf https://astral.sh/uv/install.sh | sh
-        ```
-
-        **Using pip:**
-        ```bash
-        pip install uv
-        ```
-      </TabsContent>
-
-      <TabsContent value="linux">
-        <h4>Linux Installation</h4>
-
-        **Using curl (Recommended):**
-        ```bash
-        curl -LsSf https://astral.sh/uv/install.sh | sh
-        ```
-
-        **Using pip:**
-        ```bash
-        pip install uv
-        ```
-      </TabsContent>
-
-      <TabsContent value="windows">
-        <h4>Windows Installation</h4>
-
-        **Using PowerShell (Recommended):**
-        ```powershell
-        powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
-        ```
-
-        **Using pip:**
-        ```bash
-        pip install uv
-        ```
-      </TabsContent>
-    </Tabs>
-  </Accordion>
-</Accordions>
-
----
-
-## 🚀 Quick Start
-
-Get started with the essential setup steps to have CUGA running quickly using the standard installation method.
-
-<Steps>
-  <Step title="Clone Repository">
-    Clone the CUGA repository to your local machine:
-
-    ```bash
-    git clone https://github.com/cuga-project/cuga-agent.git
-    cd cuga-agent
-    ```
-  </Step>
-
-  <Step title="Setup Environment">
-    Create a virtual environment and install dependencies:
-
-    ```bash
-    uv venv --python=3.12
-    source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-    uv sync
-    ```
-
-    <Callout type="warning">
-    Make sure to activate the virtual environment before running any CUGA commands.
-    </Callout>
-  </Step>
-
-  <Step title="Configure Environment">
-    Copy the example environment file and add your API key:
-
-    ```bash
-    cp .env.example .env
-    ```
-
-    Edit the `.env` file and add your OpenAI API key:
-
-    ```bash
-    OPENAI_API_KEY=your_api_key_here
-    ```
-
-    <Callout type="info">
-    For IBM team members, you can use the ETE LiteLLM API key from the [ETE LiteLLM portal](https://ete-litellm.bx.cloud9.ibm.com/ui/).
-    </Callout>
-  </Step>
-
-</Steps>
-
-### First Run
-
-Start CUGA in demo mode to explore its capabilities:
-
-```bash
-cuga start demo
-```
-
-Try this example query to test the system:
+[cuga-harness-kit](https://github.com/cuga-project/cuga-harness-kit) adds skills that teach Claude Code, Cursor, Codex, and IBM Bob how to install, configure, and build with CUGA. Open your coding assistant in your project folder and paste this prompt:
 
 ```text
-get my top account by revenue from digital sales
+Run `uv tool install --upgrade cuga-harness-kit`, then `cuga-harness-kit init` in this folder. Read and follow the full `using-cuga` skill.
 ```
 
-<Callout type="success">
-Congratulations! You've successfully installed CUGA. Continue reading for detailed configuration options and advanced setup.
+The assistant installs CUGA, sets up your LLM provider, and asks what you want to build.
+
+<Callout type="info">
+AI agents can read these docs as Markdown. [llms.txt](/llms.txt) lists all pages, [llms-full.txt](/llms-full.txt) contains all pages in one file, and you can add `.md` to the URL of any page.
 </Callout>
 
----
+## Install from PyPI
 
-### Visualize trajectories
-
-Once you've run CUGA a few times, you can visualize the trajectories.
-
-Start the visualization server:
+<Steps>
+<Step>
+### Create a project and add CUGA
 
 ```bash
-cuga viz
+uv init my-cuga-app --python 3.12
+cd my-cuga-app
+uv add cuga
 ```
 
-Navigate to Cuga Visualizer at [http://localhost:8988](http://localhost:8988). You can see a list of trajectories, and open any trajectory by clicking Open:
+To add CUGA to a project that already has a `pyproject.toml`, run only `uv add cuga` in that project.
+</Step>
+<Step>
+### Configure your LLM provider
 
-<img
-  src="/images/cuga-viz-home.png"
-  alt="CUGA Visualizer home"
-  style={{ width: '100%', borderRadius: '0.5rem', marginBottom: '2rem' }}
-/>
+Create a file named `.env` in the project folder. CUGA reads `.env` from the folder where you run it. Set `AGENT_SETTING_CONFIG` to the settings file of your provider, then set the credentials and the model name.
 
-Here you can see an overview of the trajectory:
-
-<img
-  src="/images/cuga-viz-trajectory.png"
-  alt="CUGA Visualizer home"
-  style={{ width: '100%', borderRadius: '0.5rem', marginBottom: '2rem' }}
-/>
-
-You can view the details by clicking on the link under TASK_ID on the left:
-
-<img
-  src="/images/cuga-viz-details.png"
-  alt="CUGA Visualizer home"
-  style={{ width: '100%', borderRadius: '0.5rem', marginBottom: '2rem' }}
-/>
-
-
-## Alternative Installation Methods
-
-Choose the installation method that best fits your use case:
-
-<Tabs defaultValue="standard">
+<Tabs defaultValue="openai">
   <TabsList>
-    <TabsTrigger value="standard">Standard Installation</TabsTrigger>
-    <TabsTrigger value="development">Development Setup</TabsTrigger>
+    <TabsTrigger value="openai">OpenAI</TabsTrigger>
+    <TabsTrigger value="compatible">OpenAI-compatible endpoint</TabsTrigger>
+    <TabsTrigger value="watsonx">watsonx.ai</TabsTrigger>
+    <TabsTrigger value="groq">Groq</TabsTrigger>
   </TabsList>
-  
-  <TabsContent value="standard">
-    <h3>Standard Installation</h3>
-    <p>Recommended for most users. Install CUGA directly on your system.</p>
-
-    **Requirements:**
-    - Python 3.12+
-    - UV package manager
-    - Git
-    - 2GB free storage
-    - OpenAI API key or compatible provider
-
-    <Steps>
-      <Step title="Clone Repository">
-        ```bash
-        git clone https://github.com/cuga-project/cuga-agent.git
-        cd cuga-agent
-        ```
-      </Step>
-      <Step title="Create Environment">
-        ```bash
-        uv venv --python=3.12
-        source .venv/bin/activate  # Windows: .venv\Scripts\activate
-        ```
-      </Step>
-      <Step title="Install Dependencies">
-        ```bash
-        uv sync
-        ```
-      </Step>
-      <Step title="Configure Environment">
-        ```bash
-        cp .env.example .env
-        # Edit .env with your API keys
-        ```
-      </Step>
-    </Steps>
+  <TabsContent value="openai">
+    ```dotenv
+    AGENT_SETTING_CONFIG=settings.openai.toml
+    OPENAI_API_KEY=your-api-key
+    MODEL_NAME=gpt-4o
+    ```
   </TabsContent>
-    
-  <TabsContent value="development">
-    <h3>Development Setup</h3>
-    <p>For contributors and developers working on CUGA.</p>
+  <TabsContent value="compatible">
+    Use this for vLLM, LiteLLM, Ollama, or another server that exposes the OpenAI API.
 
-    **Requirements:**
-    - Python 3.12+
-    - UV package manager
-    - Git
-    - 5GB free storage (for dev dependencies)
-    - OpenAI API key or compatible provider
-    - Pre-commit (installed automatically)
-    - IDE or text editor (we use [VSCode](https://code.visualstudio.com) and provide launch.json for debugging)
-
-    <Steps>
-      <Step title="Clone Repository with Submodules">
-        ```bash
-        git clone --recursive https://github.com/cuga-project/cuga-agent.git
-        cd cuga-agent
-        ```
-      </Step>
-      <Step title="Create Environment">
-        ```bash
-        uv venv --python=3.12
-        source .venv/bin/activate  # Windows: .venv\Scripts\activate
-        ```
-      </Step>
-      <Step title="Install in Development Mode">
-        ```bash
-        uv sync --dev
-        ```
-      </Step>
-      <Step title="Configure Environment">
-        ```bash
-        cp .env.example .env
-        # Edit .env with your API keys
-        ```
-      </Step>
-      <Step title="Install Pre-commit Hooks">
-        ```bash
-        pre-commit install
-        # This is to statically check the code before committing to git.
-        ```
-      </Step>
-    </Steps>
-
+    ```dotenv
+    AGENT_SETTING_CONFIG=settings.openai.toml
+    OPENAI_BASE_URL=http://your-inference-service:8000/v1
+    OPENAI_API_KEY=your-endpoint-key
+    MODEL_NAME=your-served-model-name
+    ```
+  </TabsContent>
+  <TabsContent value="watsonx">
+    ```dotenv
+    AGENT_SETTING_CONFIG=settings.watsonx.toml
+    WATSONX_APIKEY=your-api-key
+    WATSONX_PROJECT_ID=your-project-id
+    WATSONX_URL=https://us-south.ml.cloud.ibm.com
+    MODEL_NAME=meta-llama/llama-4-maverick-17b-128e-instruct-fp8
+    ```
+  </TabsContent>
+  <TabsContent value="groq">
+    ```dotenv
+    AGENT_SETTING_CONFIG=settings.groq.toml
+    GROQ_API_KEY=your-api-key
+    MODEL_NAME=openai/gpt-oss-120b
+    ```
   </TabsContent>
 </Tabs>
 
-## First Run
+For other providers (Azure, Google, MiniMax, OpenRouter, LiteLLM, watsonx Orchestrate), see [Models](/docs/configure/models) and [LLM connections](/docs/configure/llm-connections).
+</Step>
+</Steps>
 
-Start CUGA for the first time:
+## Start the server
 
-```bash
-# Start in demo mode
-cuga start demo
-```
-
-Open **http://localhost:7860**. Other useful presets:
+Start the server with the management UI and the sample CRM tools:
 
 ```bash
-cuga start manager          # draft config in the UI, then publish
-cuga start demo_knowledge   # documents + citations
-cuga start demo_skills      # SKILL.md playbooks
+uv run cuga start manager --crm
 ```
 
-See [Control Commands](/docs/run/cli-presets) and [Manage, publish, and self-host](/docs/run/manage-publish).
+Open the local URL that the CLI prints, then go to `/manage`. Connect tools, set policies, test a draft in the chat, and select **Publish** when the agent is ready. See [Manage and publish](/docs/run/manage-publish).
+
+<Callout type="info">
+On the first start, CUGA downloads a small embedding model from Hugging Face. For a host without internet access, see [Self-host on Kubernetes](/docs/run/self-host).
+</Callout>
+
+Other presets:
+
+| Command | What it starts |
+| --- | --- |
+| `uv run cuga start manager` | The management UI with no sample tools |
+| `uv run cuga start demo_crm` | A CRM demo with sample email and CRM tools |
+| `uv run cuga start demo_knowledge` | A demo with document upload and answers with citations |
+| `uv run cuga start demo_supervisor` | The CRM demo with several agents and a supervisor |
+
+All presets and flags: [CLI presets](/docs/run/cli-presets).
+
+## Use the Python SDK
+
+Create `main.py` in the project folder:
+
+```python
+import asyncio
+
+from cuga import CugaAgent
+from langchain_core.tools import tool
+
+
+@tool
+def get_account_revenue(account_id: str) -> dict:
+    """Return account revenue from a sample data source."""
+    return {"account_id": account_id, "revenue": 250000}
+
+
+async def main():
+    agent = CugaAgent(tools=[get_account_revenue])
+    result = await agent.invoke("What is the revenue for account acc_01?")
+    print(result.answer)
+
+
+asyncio.run(main())
+```
+
+Run it:
+
+```bash
+uv run python main.py
+```
+
+Next: [CugaAgent](/docs/build/cuga-agent), [Tools](/docs/build/tools), and [Policies](/docs/build/policies).
+
+## Visualize trajectories
+
+To record and inspect how the agent ran a task, set this variable before you start CUGA:
+
+```bash
+DYNACONF_ADVANCED_FEATURES__TRACKER_ENABLED=true uv run cuga start manager --crm
+```
+
+Then start the trajectory viewer and open the URL that it prints:
+
+```bash
+uv run cuga viz
+```
+
+<img
+  src="/images/cuga-viz-trajectory.png"
+  alt="CUGA trajectory viewer with the steps of one task"
+  style={{ width: '100%', borderRadius: '0.5rem', marginBottom: '2rem' }}
+/>
+
+## Develop CUGA itself
+
+Clone the repository only to change CUGA, run its tests, or build the container images:
+
+```bash
+git clone https://github.com/cuga-project/cuga-agent.git
+cd cuga-agent
+uv sync --python 3.12
+test -f .env || cp .env.example .env
+```
+
+See [Contributing](/docs/contribute/CONTRIBUTING) for the development setup, tests, and pull request rules.
 
 ## Troubleshooting
 
-### Common Issues
+| Problem | What to do |
+| --- | --- |
+| `uv add cuga` cannot find a version | Use Python 3.11.5 to 3.14: `uv python pin 3.12`, then run `uv add cuga` again. |
+| The agent reports an API key or model error | Check `AGENT_SETTING_CONFIG`, the key, and `MODEL_NAME` in `.env`. Run CUGA from the folder that contains `.env`. |
+| A port is in use | CUGA uses port 7860 for the UI and port 8001 for the tool registry. Stop the process that uses the port, or stop a running preset with `uv run cuga stop <preset>`, for example `uv run cuga stop manager`. |
+| The first start is slow | CUGA downloads an embedding model on the first start. Later starts use the local copy. |
 
-<Callout type="warning">
-Most installation issues are related to Python version, dependencies, or API key configuration.
-</Callout>
-
-| Issue | Solution |
-|-------|----------|
-| **Python version error** | Ensure Python 3.12+ is installed and in PATH |
-| **Module not found** | Run `uv sync` to install dependencies |
-| **API key errors** | Verify your `.env` file has correct API keys |
-| **Port conflicts** | Check the demo UI port (**7860**) and the registry port (**8001**) |
-
-### Getting Help
-
-- **GitHub Issues**: [CUGA Issues](https://github.com/cuga-project/cuga-agent/issues)
-- **Contributing**: [Contributing guide](/docs/contribute/CONTRIBUTING)
-
-## Next Steps
-
-<Callout type="info">
-Now that CUGA is installed, explore these resources:
-</Callout>
-
-- **[Configure](/docs/configure/overview)**: Customize CUGA for your needs
-- **[Manage & self-host](/docs/run/manage-publish)**: Draft, publish, and deploy
-- **[Knowledge](/docs/build/knowledge)**: Ingest documents and cite sources
-- **[Skills](/docs/build/skills)**: Runtime playbooks — catalog at [cuga-skills](https://github.com/cuga-project/cuga-skills)
-- **[API Integration](/docs/build/tools)**: Connect your OpenAPI and MCP tools
-
----
-
-*Installation complete! CUGA is ready to enhance your development workflow with AI-powered code understanding and generation.*
+To ask a question or report a problem, open a [GitHub issue](https://github.com/cuga-project/cuga-agent/issues).

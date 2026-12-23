@@ -10,20 +10,16 @@ Configure your system environment to work optimally with CUGA, including system 
 
 ### Virtual Environment Setup
 
-CUGA requires Python 3.12+ in a virtual environment:
+CUGA supports Python 3.11.5 to 3.14. We recommend Python 3.12. With uv, the project environment is created for you:
 
 ```bash
-# Create virtual environment
-uv venv --python=3.12
-
-# Activate environment
-source .venv/bin/activate  # macOS/Linux
-# OR
-.venv\Scripts\activate     # Windows
-
-# Verify Python version
-python --version  # Should show Python 3.12.x
+uv init my-cuga-app --python 3.12
+cd my-cuga-app
+uv add cuga
+uv run python --version  # Python 3.12.x
 ```
+
+See [Installation](/docs/start/installation).
 
 ## 🔑 API Key Management
 
