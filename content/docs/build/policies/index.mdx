@@ -14,7 +14,7 @@ import { TypeTable } from 'fumadocs-ui/components/type-table';
 The `CugaAgent` and `CugaSupervisor` share a policy system accessed via `agent.policies` or `supervisor.policies`. Use it to enforce security guardrails, guide agent behavior with playbooks, require human approval for sensitive actions, and **block unsafe tool calls at runtime** with ToolGuard.
 
 <Callout type="info">
-Orchestrating multiple agents? See [Supervisor Policies](./supervisor) for a quick start with `CugaSupervisor`.
+Orchestrating multiple agents? See [Supervisor Policies](/docs/build/policies/supervisor) for a quick start with `CugaSupervisor`.
 </Callout>
 
 Policies are triggered based on user input, context, or tool usage. You can use **keyword triggers** (exact matching) or **natural language triggers** (semantic matching) to determine when policies should activate.
@@ -27,41 +27,41 @@ Policies are triggered based on user input, context, or tool usage. You can use 
 
 Blocks the agent from executing actions that match specific forbidden intents. Use keyword triggers or natural language triggers for flexible matching.
 
-See [Intent Guard documentation](./intent-guard) for details.
+See [Intent Guard documentation](/docs/build/policies/intent-guard) for details.
 
 ### Playbook
 
 Provides guided workflows or standard operating procedures (SOPs) to the agent when specific topics are triggered. Supports automatic refinement based on conversation history.
 
-See [Playbook documentation](./playbook) for details.
+See [Playbook documentation](/docs/build/policies/playbook) for details.
 
 ### Tool Guide
 
 Automatically injects additional context or instructions into tool descriptions when specific criteria are met.
 
-See [Tool Guide documentation](./tool-guide) for details.
+See [Tool Guide documentation](/docs/build/policies/tool-guide) for details.
 
 ### ToolGuard
 
 Attaches generated guard code to a Tool Guide so CUGA can **allow or block** a tool call before it runs. Use this when a description is not enough — for example passenger limits or role-based restrictions.
 
-See [ToolGuard documentation](./tool-guard) for details.
+See [ToolGuard documentation](/docs/build/policies/tool-guard) for details.
 
 ### Tool Approval
 
 Requires human confirmation before executing specified sensitive tools. Implements human-in-the-loop workflows.
 
-See [Tool Approval documentation](./tool-approval) for details.
+See [Tool Approval documentation](/docs/build/policies/tool-approval) for details.
 
 ### Output Formatter
 
 Formats agent responses based on triggers and configuration. Transforms or restructures the final output before it's returned to the user.
 
-See [Output Formatter documentation](./output-formatter) for details.
+See [Output Formatter documentation](/docs/build/policies/output-formatter) for details.
 
 ## Trigger Types
 
-Policies can be triggered using different methods. See the [Triggers](./triggers) documentation for detailed information about:
+Policies can be triggered using different methods. See the [Triggers](/docs/build/policies/triggers) documentation for detailed information about:
 
 - **Keyword Triggers**: Exact word/phrase matching
 - **Natural Language Triggers**: Semantic similarity matching using LLM

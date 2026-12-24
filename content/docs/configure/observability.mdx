@@ -85,12 +85,16 @@ The **Activity tracker** records steps (plans, tool calls, observations, token u
 tracker_enabled = true
 ```
 
-**cuga-viz** is the dashboard for those files.
+**cuga-viz** is the dashboard for those files. It is a separate package, so add it to your project first:
+
+```bash
+uv add --dev cugaviz
+```
 
 After a few runs:
 
 ```bash
-cuga viz
+uv run cuga viz
 ```
 
 Open **http://localhost:8988**. You get a list of trajectories; click one for the overview, then the task id for step details.
@@ -113,7 +117,7 @@ Open **http://localhost:8988**. You get a list of trajectories; click one for th
   style={{ width: '100%', borderRadius: '0.5rem' }}
 />
 
-`cuga viz` uses the `dev` extra (`uv run --group dev cuga-viz`). No Langfuse account and no OTel collector required.
+`cuga viz` runs `cuga-viz` from the `dev` dependency group of your project. In a cuga-agent source checkout, that group already includes it. No Langfuse account and no OTel collector required.
 
 ---
 

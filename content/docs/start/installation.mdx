@@ -172,9 +172,10 @@ To record and inspect how the agent ran a task, set this variable before you sta
 DYNACONF_ADVANCED_FEATURES__TRACKER_ENABLED=true uv run cuga start manager --crm
 ```
 
-Then start the trajectory viewer and open the URL that it prints:
+The trajectory viewer is a separate package. Add it to your project, then start it and open the URL that it prints:
 
 ```bash
+uv add --dev cugaviz
 uv run cuga viz
 ```
 
@@ -203,7 +204,7 @@ See [Contributing](/docs/contribute/CONTRIBUTING) for the development setup, tes
 | --- | --- |
 | `uv add cuga` cannot find a version | Use Python 3.11.5 to 3.14: `uv python pin 3.12`, then run `uv add cuga` again. |
 | The agent reports an API key or model error | Check `AGENT_SETTING_CONFIG`, the key, and `MODEL_NAME` in `.env`. Run CUGA from the folder that contains `.env`. |
-| A port is in use | CUGA uses port 7860 for the UI and port 8001 for the tool registry. Stop the process that uses the port, or stop a running preset with `uv run cuga stop <preset>`, for example `uv run cuga stop manager`. |
+| A port is in use | CUGA uses port 7860 for the UI and port 8001 for the tool registry. If CUGA runs in another terminal, press Ctrl+C in that terminal. If another program uses the port, stop that program. |
 | The first start is slow | CUGA downloads an embedding model on the first start. Later starts use the local copy. |
 
 To ask a question or report a problem, open a [GitHub issue](https://github.com/cuga-project/cuga-agent/issues).
